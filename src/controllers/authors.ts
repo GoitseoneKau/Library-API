@@ -1,6 +1,7 @@
 import { Author } from "../models/author";
 import { Request, Response } from "express";
 
+// In-memory array to store authors
 let authors:Author[]=[
     {id:1, name:"J.K. Rowling", birthYear:1965},
     {id:2, name:"George R.R. Martin", birthYear:1948},
@@ -8,10 +9,11 @@ let authors:Author[]=[
 ]
 
 
+// Controller to get all authors
+const getAllauthors =async (req:Request,res:Response)=>res.status(200).json(authors);
 
-const getAllauthors =(req:Request,res:Response)=>res.status(200).json(authors);
-
-const getAuthorById = (req:Request,res:Response)=> {
+// Controller to get author by ID
+const getAuthorById = async (req:Request,res:Response)=> {
     const id = parseInt(req.params.id);
     const author = authors.find(author=>author.id===id);
     if(!author){
@@ -20,7 +22,8 @@ const getAuthorById = (req:Request,res:Response)=> {
     return res.status(200).json(author);
 };
 
-const addAuthor = (req:Request,res:Response)=>{
+// Controller to add a new author
+const addAuthor = async (req:Request,res:Response)=>{
     const author = req.body;
     if(!authors.includes(author)){
         authors.push(author);
@@ -30,7 +33,8 @@ const addAuthor = (req:Request,res:Response)=>{
     return res.status(400).json({Message:"Author already exists"})
 };
 
-const updateAuthor = (req:Request,res:Response)=>{
+// Controller to update an existing author
+const updateAuthor = async (req:Request,res:Response)=>{
     const id = parseInt(req.params.id);
     const updatedAuthor = req.body;
     if(id!==updatedAuthor.id){
@@ -46,7 +50,8 @@ const updateAuthor = (req:Request,res:Response)=>{
     return res.status(200).json({message:"Author updated successfully"})
 };
 
-const deleteAuthor = (req:Request,res:Response)=>{
+// Controller to delete an author
+const deleteAuthor = async (req:Request,res:Response)=>{
     const id = parseInt(req.params.id);
     const index = authors.findIndex(author=>author.id===id);
 

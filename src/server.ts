@@ -6,19 +6,22 @@ import { serverErrorHandler } from "./middleware/serverErrorHandler";
 import { validateInput } from "./middleware/inputErrorHandler";
 import { NotFound } from "./middleware/notFound";
 
+// Initialize Express application
 const app = express();
-const PORT = 3000
+const PORT = 3000// Define the port the server will listen on
 
+// Middleware setup
 app.use(express.json());
 app.use(logger);
-
-app.use("/authors", authorRoutes);
-app.use("/books", bookRoutes);
-
 app.use(serverErrorHandler);
 app.use(validateInput);
 app.use(NotFound);
 
+// Routes setup
+app.use("/authors", authorRoutes);
+app.use("/books", bookRoutes);
+
+// Start the server
 app.listen(PORT, () => {
   console.log(`📚 Library API running on port http://localhost:${PORT}`);
 });

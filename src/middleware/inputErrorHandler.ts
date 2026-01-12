@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import { validationResult } from "express-validator";
 
+// Middleware to validate input and handle validation errors
 export const validateInput = (
   req: Request,
   res: Response,

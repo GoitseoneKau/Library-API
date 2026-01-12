@@ -2,16 +2,18 @@ import { NextFunction, Request, Response } from "express";
 import { Book } from "../models/book";
 import appError from "./errorHandler";
 
+// In-memory array to store books
 let books:Book[] =[
     {id:1, title:"Harry Potter and the Philosopher's Stone", authors:[{id:1, name:"J.K. Rowling", birthYear:1965}], publishedYear:1997},
     {id:2, title:"A Game of Thrones", authors:[{id:2, name:"George R.R. Martin", birthYear:1948}], publishedYear:1996},
     {id:3, title:"The Hobbit", authors:[{id:3, name:"J.R.R. Tolkien", birthYear:1892}], publishedYear:1937}
 ]
 
+// Controller to get all books
+const getAllBooks = async (req:Request,res:Response)=>res.status(200).json(books);
 
-const getAllBooks = (req:Request,res:Response)=>res.status(200).json(books);
-
-const getBookById = (req:Request,res:Response)=> {
+// Controller to get book by ID
+const getBookById = async (req:Request,res:Response)=> {
     const id = parseInt(req.params.id);
     const book = books.find(book=>book.id===id);
 
@@ -21,7 +23,8 @@ const getBookById = (req:Request,res:Response)=> {
     return res.status(200).json(book);
 };
 
-const addBook = (req:Request,res:Response)=>{
+// Controller to add a new book
+const addBook = async (req:Request,res:Response)=>{
     const book = req.body as Book;
 
     
@@ -34,7 +37,8 @@ const addBook = (req:Request,res:Response)=>{
     throw new appError("Book already exists", 400);
 };
 
-const updateBook = (req:Request,res:Response)=>{
+// Controller to update an existing book
+const updateBook = async (req:Request,res:Response)=>{
     const id = parseInt(req.params.id);
     const updatedBook = req.body;
     if(id!==updatedBook.id){
@@ -50,7 +54,8 @@ const updateBook = (req:Request,res:Response)=>{
     return res.status(200).json({message:"Book updated successfully"})
 };
 
-const deleteBook = (req:Request,res:Response)=>{
+// Controller to delete a book
+const deleteBook = async (req:Request,res:Response)=>{
     const id = parseInt(req.params.id);
     const index = books.findIndex(book=>book.id===id);
 

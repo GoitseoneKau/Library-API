@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 
+// Middleware to handle server errors
 export const serverErrorHandler = (
   err: any,
   req: Request,

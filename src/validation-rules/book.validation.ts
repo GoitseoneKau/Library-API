@@ -1,5 +1,6 @@
 import { body, param } from "express-validator";
 
+// Validation rules for book-related endpoints
 export const createBookRules = [
   body("title")
     .notEmpty()
@@ -22,6 +23,7 @@ export const createBookRules = [
 
 ];
 
+// Validation rules for updating a book
 export const updateBookRules = [
   param("id")
     .notEmpty()
@@ -39,6 +41,7 @@ export const updateBookRules = [
     .withMessage("Year must be a valid year"),
 ];
 
+// Validation rule for book ID parameter
 export const bookIdRules = [
     param("id")
     .notEmpty()

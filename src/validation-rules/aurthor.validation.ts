@@ -1,5 +1,6 @@
 import { body, param } from "express-validator";
 
+// Validation rules for author-related endpoints
 export const createAuthorRules = [
   body("name")
     .notEmpty()
@@ -14,6 +15,7 @@ export const createAuthorRules = [
     .withMessage("Birth year must be a valid year"),
 ];
 
+// Validation rules for updating an author
 export const updateAuthorRules = [
   param("id")
     .notEmpty()
@@ -30,6 +32,7 @@ export const updateAuthorRules = [
     .withMessage("Birth year must be a valid year"),
 ];
 
+// Validation rule for author ID parameter
 export const authorIdRules = [
     param("id")
     .notEmpty()
