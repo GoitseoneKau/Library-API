@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import { validationResult } from "express-validator";
 
-export const validate = (
+export const validateInput = (
   req: Request,
   res: Response,
   next: NextFunction

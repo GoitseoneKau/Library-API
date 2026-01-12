@@ -1,32 +1,20 @@
 import { Router } from "express";
 import { addAuthor, deleteAuthor, getAllauthors, getAuthorById, updateAuthor } from "../controllers/authors";
-import { authorIdRules, createAuthorRules, updateAuthorRules } from "../middleware/aurthor.validation";
-import { validate } from "../middleware/validate";
+import { authorIdRules, createAuthorRules, updateAuthorRules } from "../validation-rules/aurthor.validation";
+import { asyncHandler } from "../middleware/asyncHandler";
 
 
 const authorRouter = Router();
 
-authorRouter.get("/", getAllauthors);
+authorRouter.get("/", asyncHandler(getAllauthors));
 
-authorRouter.get("/:id",
-    authorIdRules,
-    validate, 
-getAuthorById);
+authorRouter.get("/:id",authorIdRules, asyncHandler(getAuthorById));
 
-authorRouter.post("/",
-    createAuthorRules,
-    validate,
-    addAuthor);
+authorRouter.post("/",createAuthorRules,asyncHandler(addAuthor));
 
-authorRouter.put("/:id",
-    updateAuthorRules, 
-    validate,
-    updateAuthor);
+authorRouter.put("/:id",updateAuthorRules, asyncHandler(updateAuthor));
 
-authorRouter.delete("/:id",
-    authorIdRules,
-    validate,
-    deleteAuthor);
+authorRouter.delete("/:id",authorIdRules,asyncHandler(deleteAuthor));
 
 
 export default authorRouter;
