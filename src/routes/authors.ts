@@ -2,6 +2,7 @@ import { Router } from "express";
 import { addAuthor, deleteAuthor, getAllauthors, getAuthorById, updateAuthor } from "../controllers/authors";
 import { authorIdRules, createAuthorRules, updateAuthorRules } from "../validation-rules/aurthor.validation";
 import { asyncHandler } from "../middleware/asyncHandler";
+import { getBooksByAuthor } from "../controllers/books";
 
 // Initialize the router
 const authorRouter = Router();
@@ -12,6 +13,9 @@ authorRouter.get("/", asyncHandler(getAllauthors));
 
 // Get author by ID
 authorRouter.get("/:id",authorIdRules, asyncHandler(getAuthorById));
+
+//Get books by author
+authorRouter.get("/:id/books",authorIdRules,asyncHandler(getBooksByAuthor));
 
 // Add a new author
 authorRouter.post("/",createAuthorRules,asyncHandler(addAuthor));

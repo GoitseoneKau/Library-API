@@ -13,13 +13,16 @@ const PORT = 3000// Define the port the server will listen on
 // Middleware setup
 app.use(express.json());
 app.use(logger);
-app.use(serverErrorHandler);
-app.use(validateInput);
-app.use(NotFound);
+
 
 // Routes setup
 app.use("/authors", authorRoutes);
 app.use("/books", bookRoutes);
+
+// Error Middleware setup
+app.use(serverErrorHandler);
+app.use(validateInput);
+app.use(NotFound);
 
 // Start the server
 app.listen(PORT, () => {

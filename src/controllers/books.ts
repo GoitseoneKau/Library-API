@@ -1,6 +1,8 @@
 import { NextFunction, Request, Response } from "express";
 import { Book } from "../models/book";
 import appError from "./errorHandler";
+import { authors } from "./authors";
+
 
 // In-memory array to store books
 let books:Book[] =[
@@ -11,6 +13,8 @@ let books:Book[] =[
 
 // Controller to get all books
 const getAllBooks = async (req:Request,res:Response)=>res.status(200).json(books);
+
+
 
 // Controller to get book by ID
 const getBookById = async (req:Request,res:Response)=> {
@@ -67,4 +71,17 @@ const deleteBook = async (req:Request,res:Response)=>{
     return res.status(200).json({message:"Book deleted successfully"})
 };
 
-export {getAllBooks,getBookById,addBook,updateBook,deleteBook};
+
+const getBooksByAuthor = async (req:Request,res:Response)=>{
+    const id = parseInt(req.params.id);
+    const author = authors.find(author=>author.id===id);
+    if(!author){
+        throw new appError("Author not found", 404);
+    }
+    const authorBooks = books.filter(book=>book.authors.some(a=>a.id===id));
+    const booksTitles = authorBooks.map(book=>({title:book.title, publishedYear:book.publishedYear}));
+    return res.status(200).json(booksTitles);
+}
+
+
+export {getAllBooks,getBookById,addBook,updateBook,deleteBook,getBooksByAuthor};

@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getAllBooks, getBookById, addBook, updateBook, deleteBook } from "../controllers/books";
+import { getAllBooks, getBookById, addBook, updateBook, deleteBook  } from "../controllers/books";
 import { bookIdRules, createBookRules, updateBookRules } from "../validation-rules/book.validation";
 import { asyncHandler } from "../middleware/asyncHandler";
 
@@ -13,6 +13,8 @@ bookRouter.get("/",asyncHandler(getAllBooks));
 
 // Get book by ID
 bookRouter.get("/:id",bookIdRules,asyncHandler(getBookById));
+
+
 
 // Add a new book
 bookRouter.post("/",createBookRules,asyncHandler(addBook));

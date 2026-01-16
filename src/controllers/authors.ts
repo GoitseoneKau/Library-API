@@ -1,8 +1,9 @@
 import { Author } from "../models/author";
 import { Request, Response } from "express";
+import appError from "./errorHandler";
 
 // In-memory array to store authors
-let authors:Author[]=[
+export let authors:Author[]=[
     {id:1, name:"J.K. Rowling", birthYear:1965},
     {id:2, name:"George R.R. Martin", birthYear:1948},
     {id:3, name:"J.R.R. Tolkien", birthYear:1892}
@@ -17,8 +18,10 @@ const getAuthorById = async (req:Request,res:Response)=> {
     const id = parseInt(req.params.id);
     const author = authors.find(author=>author.id===id);
     if(!author){
-       return res.status(404).json({message:"author not found"});
+      
+       throw new appError("Author not found", 404);
     }
+    
     return res.status(200).json(author);
 };
 
@@ -30,7 +33,7 @@ const addAuthor = async (req:Request,res:Response)=>{
        return res.status(201).json({message:"Author added successfully"})
     }
 
-    return res.status(400).json({Message:"Author already exists"})
+    throw new appError("Author already exists",400);
 };
 
 // Controller to update an existing author
@@ -38,12 +41,12 @@ const updateAuthor = async (req:Request,res:Response)=>{
     const id = parseInt(req.params.id);
     const updatedAuthor = req.body;
     if(id!==updatedAuthor.id){
-        return res.status(400).json({message:"Author ID mismatch"});
+        throw new appError("Author ID mismatch", 400);
     }
 
     const index = authors.findIndex(author=>author.id===id);
     if(index===-1){
-        return res.status(404).json({message:"Author not found"});
+       throw new appError("Author not found", 404);
     }
 
     authors = authors.map(author=>author.id===id ? {...author,...updatedAuthor}:author);
@@ -56,11 +59,12 @@ const deleteAuthor = async (req:Request,res:Response)=>{
     const index = authors.findIndex(author=>author.id===id);
 
     if(index===-1){
-        return res.status(404).json({message:"Author not found"});
+        throw new appError("Author not found", 404);
     }
 
     authors = authors.filter(author=>author.id !== id);
     return res.status(200).json({message:"Author deleted successfully"})
 };
+
 
 export {getAllauthors,getAuthorById,addAuthor,updateAuthor,deleteAuthor};
